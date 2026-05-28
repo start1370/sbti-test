@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>趣味性格小测试</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "微软雅黑", sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin: 20px 0;
+        }
+        .q-block {
+            background: #fff;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .q {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        .opt {
+            display: block;
+            padding: 10px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .opt:hover { background: #e3f2fd; }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { background: #2980b9; }
+        #res {
+            display: none;
+            background: #e8f4fc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>趣味性格小测试</h1>
+
+    <div class="q-block">
+        <div class="q">1. 周末你更想？</div>
+        <label class="opt"><input type="radio" name="q1" value="A"> 宅家休息</label>
+        <label class="opt"><input type="radio" name="q1" value="B"> 出门聚会</label>
+        <label class="opt"><input type="radio" name="q1" value="C"> 运动/学习</label>
+    </div>
+
+    <div class="q-block">
+        <div class="q">2. 遇到困难你会？</div>
+        <label class="opt"><input type="radio" name="q2" value="A"> 自己解决</label>
+        <label class="opt"><input type="radio" name="q2" value="B"> 找人帮忙</label>
+        <label class="opt"><input type="radio" name="q2" value="C"> 先放一放</label>
+    </div>
+
+    <div class="q-block">
+        <div class="q">3. 你更喜欢？</div>
+        <label class="opt"><input type="radio" name="q3" value="A"> 安静环境</label>
+        <label class="opt"><input type="radio" name="q3" value="B"> 热闹氛围</label>
+        <label class="opt"><input type="radio" name="q3" value="C"> 看心情</label>
+    </div>
+
+    <button onclick="showRes()">提交查看结果</button>
+
+    <div id="res">
+        <h3>你的结果</h3>
+        <p id="resText"></p>
+    </div>
+
+    <script>
+        function showRes() {
+            let q1 = document.querySelector('input[name="q1"]:checked');
+            let q2 = document.querySelector('input[name="q2"]:checked');
+            let q3 = document.querySelector('input[name="q3"]:checked');
+            if (!q1 || !q2 || !q3) {
+                alert("请答完所有题！");
+                return;
+            }
+            let ans = q1.value + q2.value + q3.value;
+            let text = "";
+            if (ans.includes("A")) {
+                text = "偏内向沉稳，做事靠谱，喜欢安静有序的生活。";
+            } else if (ans.includes("B")) {
+                text = "外向开朗，社交能力强，是大家眼中的开心果。";
+            } else {
+                text = "随性灵活，适应力强，生活松弛感满满。";
+            }
+            document.getElementById("resText").innerText = text;
+            document.getElementById("res").style.display = "block";
+        }
+    </script>
+</body>
+</html>
